@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>75 Hard / 75 Soft — Race Entry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#17231F;
+    --bg-dark:#0F2A26;
+    --bg-dark-2:#153833;
+    --paper:#FBF7EF;
+    --paper-dim:#F0EADC;
+    --amber:#E3A857;
+    --amber-dark:#C98B36;
+    --hard-red:#C1443C;
+    --soft-teal:#3E9C8F;
+    --line:#D8CFBB;
+    --muted:#6B6255;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.5;
+  }
+  h1,h2,h3{font-family:'Anton', sans-serif; font-weight:400; letter-spacing:0.5px; margin:0;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  a{color:inherit;}
+  button{font-family:inherit; cursor:pointer;}
+  :focus-visible{outline:3px solid var(--amber-dark); outline-offset:2px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:
+      radial-gradient(circle at 15% 20%, rgba(227,168,87,0.10), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(62,156,143,0.14), transparent 45%),
+      linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-dark-2) 100%);
+    color:var(--paper);
+    padding:64px 24px 88px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .bib-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    background:rgba(251,247,239,0.08);
+    border:1px solid rgba(251,247,239,0.25);
+    padding:6px 14px;
+    border-radius:999px;
+    margin-bottom:28px;
+    color:var(--amber);
+  }
+  .hero h1{
+    font-size:clamp(38px, 7vw, 84px);
+    line-height:0.95;
+    text-transform:uppercase;
+  }
+  .hero h1 .slash{color:var(--amber); padding:0 6px;}
+  .hero p.sub{
+    max-width:560px;
+    margin:22px auto 0;
+    font-size:17px;
+    color:rgba(251,247,239,0.78);
+  }
+  .hero .scroll-cta{
+    margin-top:44px;
+    display:inline-block;
+    background:var(--amber);
+    color:var(--ink);
+    font-weight:600;
+    padding:14px 30px;
+    border-radius:6px;
+    text-decoration:none;
+    font-size:15px;
+    border:none;
+    transition:transform 0.15s ease;
+  }
+  .hero .scroll-cta:hover{transform:translateY(-2px);}
+
+  /* ---------- SECTION WRAPPER ---------- */
+  section{padding:64px 20px;}
+  .wrap{max-width:920px; margin:0 auto;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:10px;
+  }
+  .section-title{font-size:clamp(26px,4vw,38px); text-transform:uppercase; margin-bottom:8px;}
+  .section-lead{color:var(--muted); max-width:620px; margin-bottom:36px; font-size:15.5px;}
+
+  /* ---------- DIVISIONS ---------- */
+  .divisions{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  @media (max-width:680px){ .divisions{grid-template-columns:1fr;} }
+  .division-card{
+    background:var(--paper);
+    border:2px solid var(--line);
+    border-radius:10px;
+    padding:26px 24px;
+    position:relative;
+  }
+  .division-card.hard{border-top:6px solid var(--hard-red);}
+  .division-card.soft{border-top:6px solid var(--soft-teal);}
+  .division-name{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:4px;
+  }
+  .division-card h3{font-size:26px; text-transform:uppercase; margin-bottom:14px;}
+  .division-card.hard h3{color:var(--hard-red);}
+  .division-card.soft h3{color:var(--soft-teal);}
+  .division-card ul{margin:0; padding-left:18px; font-size:14.5px;}
+  .division-card li{margin-bottom:9px;}
+
+  /* ---------- FORM ---------- */
+  .card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:32px;
+  }
+  .field{margin-bottom:20px;}
+  .field label{
+    display:block;
+    font-weight:600;
+    font-size:13.5px;
+    margin-bottom:6px;
+    color:var(--ink);
+  }
+  .field .hint{font-size:12.5px; color:var(--muted); margin-bottom:6px; display:block;}
+  .field input[type=text],
+  .field input[type=date],
+  .field select,
+  .field textarea{
+    width:100%;
+    padding:11px 12px;
+    border:1.5px solid var(--line);
+    border-radius:7px;
+    background:#fff;
+    font-family:inherit;
+    font-size:14.5px;
+    color:var(--ink);
+  }
+  .field textarea{resize:vertical; min-height:64px;}
+  .radio-row{display:flex; gap:10px; flex-wrap:wrap;}
+  .radio-row label{
+    display:flex; align-items:center; gap:7px;
+    border:1.5px solid var(--line);
+    border-radius:7px;
+    padding:9px 14px;
+    font-size:13.5px;
+    font-weight:500;
+    cursor:pointer;
+    flex:1;
+    min-width:120px;
+    justify-content:center;
+  }
+  .radio-row input{accent-color:var(--amber-dark);}
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  @media (max-width:560px){ .grid-2{grid-template-columns:1fr;} }
+
+  .btn-primary{
+    background:var(--ink);
+    color:var(--paper);
+    border:none;
+    padding:15px 28px;
+    border-radius:7px;
+    font-weight:600;
+    font-size:15px;
+    width:100%;
+    margin-top:6px;
+    transition:transform 0.15s ease, background 0.15s ease;
+  }
+  .btn-primary:hover{transform:translateY(-1px); background:#233530;}
+  .btn-secondary{
+    background:transparent;
+    border:1.5px solid var(--ink);
+    color:var(--ink);
+    padding:11px 20px;
+    border-radius:7px;
+    font-weight:600;
+    font-size:13.5px;
+  }
+  .error-box{
+    background:#FBEAE8; border:1px solid var(--hard-red); color:var(--hard-red);
+    padding:12px 14px; border-radius:8px; font-size:13.5px; margin-top:16px; display:none;
+  }
+  @media (prefers-reduced-motion:reduce){
+    .btn-primary, .hero .scroll-cta{transition:none;}
+  }
+
+  /* ---------- TRAINING CARD (result) ---------- */
+  #resultSection{display:none;}
+  .bib-card{
+    background:var(--paper);
+    border:2px dashed var(--muted);
+    border-radius:14px;
+    padding:0;
+    overflow:hidden;
+    position:relative;
+  }
+  .bib-head{
+    padding:26px 28px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:16px;
+    border-bottom:1.5px dashed var(--line);
+  }
+  .bib-head .name{font-size:clamp(26px,5vw,40px); text-transform:uppercase;}
+  .bib-head .division-pill{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    padding:6px 12px;
+    border-radius:999px;
+    color:#fff;
+    white-space:nowrap;
+  }
+  .bib-head .division-pill.hard{background:var(--hard-red);}
+  .bib-head .division-pill.soft{background:var(--soft-teal);}
+  .bib-head .division-pill.custom{background:var(--amber-dark); color:var(--ink);}
+  .bib-dates{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--muted);
+    margin-top:6px;
+  }
+  .bib-body{padding:24px 28px 28px;}
+  .bib-mantra{
+    font-family:'Anton', sans-serif;
+    font-size:clamp(18px,3vw,24px);
+    text-transform:uppercase;
+    color:var(--amber-dark);
+    margin-bottom:22px;
+    line-height:1.25;
+  }
+  .card-block{margin-bottom:20px;}
+  .card-block .label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:6px;
+  }
+  .card-block p, .card-block ul{margin:0; font-size:14.5px;}
+  .card-block ul{padding-left:18px;}
+  .card-block li{margin-bottom:6px;}
+  .bib-actions{display:flex; gap:12px; margin-top:26px; flex-wrap:wrap;}
+  .save-note{
+    font-size:13px; color:var(--muted); margin-top:14px;
+  }
+
+  @media print{
+    .hero, #entry, .no-print{display:none !important;}
+    #resultSection{display:block !important;}
+    body{background:#fff;}
+  }
+
+  footer{text-align:center; padding:40px 20px 60px; color:var(--muted); font-size:12.5px;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="bib-tag">75-Day Challenge</span>
+  <h1>75 Hard<span class="slash">/</span>75 Soft</h1>
+  <p class="sub">Two divisions, one start line. Pick your version, fill in your entry, and get a personalized training card for the next 75 days — no account needed.</p>
+  <a href="#entry" class="scroll-cta">Build my card →</a>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">The Rulebook</div>
+    <h2 class="section-title">The Two Divisions</h2>
+    <p class="section-lead">Every entrant runs the same 75 days. What changes is how strict the rules are.</p>
+    <div class="divisions">
+      <div class="division-card hard">
+        <div class="division-name">Elite Division</div>
+        <h3>75 Hard</h3>
+        <ul>
+          <li>Follow a diet — no alcohol, no cheat meals</li>
+          <li>Two 45-minute workouts daily, one outdoors</li>
+          <li>Drink 1 gallon (128 oz) of water daily</li>
+          <li>Read 10 pages of non-fiction daily, no audiobooks</li>
+          <li>Take a daily progress photo</li>
+          <li><strong>Miss a rule → restart at Day 1</strong></li>
+        </ul>
+      </div>
+      <div class="division-card soft">
+        <div class="division-name">Open Division</div>
+        <h3>75 Soft</h3>
+        <ul>
+          <li>Eat healthy, moderation instead of a strict diet</li>
+          <li>One structured workout a day, 30+ minutes</li>
+          <li>Drink water consistently to your own goal</li>
+          <li>Read 10 pages a day, any genre, audiobooks OK</li>
+          <li>One rest day per week allowed</li>
+          <li><strong>Miss a day → note it, keep going</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="entry" style="background:var(--paper-dim);">
+  <div class="wrap">
+    <div class="eyebrow">Race Entry Form</div>
+    <h2 class="section-title">Build Your Entry</h2>
+    <p class="section-lead">Fill in your details. This builds a personalized training card around your own diet, workout cadence, and goals — instantly, right here in the page.</p>
+
+    <div class="card">
+      <div class="field">
+        <label for="fName">Your name</label>
+        <input type="text" id="fName" placeholder="e.g. Jasmine">
+      </div>
+
+      <div class="field">
+        <label>Which division?</label>
+        <div class="radio-row">
+          <label><input type="radio" name="division" value="Hard" checked> 75 Hard</label>
+          <label><input type="radio" name="division" value="Soft"> 75 Soft</label>
+          <label><input type="radio" name="division" value="Custom"> Custom mix</label>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="fStart">Day 1 date</label>
+          <input type="date" id="fStart">
+        </div>
+        <div class="field">
+          <label for="fEnd">Day 75 (auto-calculated)</label>
+          <input type="text" id="fEnd" class="mono" readonly placeholder="Pick a start date">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="fDiet">Diet rules</label>
+        <span class="hint">Style, and what's off-limits (alcohol, sugar, fast food, etc.)</span>
+        <textarea id="fDiet" placeholder="e.g. Vegetarian, home-cooked only, no added sugar, no alcohol"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="fWorkout">Workout cadence</label>
+        <span class="hint">Workouts per day, length, indoor/outdoor rule, rest days</span>
+        <textarea id="fWorkout" placeholder="e.g. Two 45-min workouts, one outdoors, no rest days"></textarea>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="fWater">Water goal</label>
+          <input type="text" id="fWater" placeholder="e.g. 1 gallon daily">
+        </div>
+        <div class="field">
+          <label for="fReading">Reading goal</label>
+          <input type="text" id="fReading" placeholder="e.g. 10 pages, non-fiction only">
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="fTracking">Progress tracking</label>
+          <input type="text" id="fTracking" placeholder="e.g. Daily photo + notes app">
+        </div>
+        <div class="field">
+          <label for="fAccountability">Accountability</label>
+          <input type="text" id="fAccountability" placeholder="e.g. Group chat check-ins with cousins">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="fWhy">Your why</label>
+        <span class="hint">One or two sentences — this becomes your mantra</span>
+        <textarea id="fWhy" placeholder="e.g. I want to prove to myself I can finish what I start"></textarea>
+      </div>
+
+      <button class="btn-primary" id="generateBtn" onclick="generateCard()">Generate My Training Card</button>
+      <div class="error-box" id="errorBox"></div>
+    </div>
+  </div>
+</section>
+
+<section id="resultSection">
+  <div class="wrap">
+    <div class="eyebrow">Your Card</div>
+    <h2 class="section-title">Training Card</h2>
+    <div class="bib-card" id="bibCard"></div>
+  </div>
+</section>
+
+<footer class="no-print">Built for the crew · 75 days, one start line</footer>
+
+<script>
+function computeEndDate(startStr){
+  if(!startStr) return null;
+  const start = new Date(startStr + 'T00:00:00');
+  const end = new Date(start);
+  end.setDate(end.getDate() + 74);
+  return end;
+}
+function formatDate(d){
+  if(!d) return '';
+  return d.toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric' });
+}
+
+document.getElementById('fStart').addEventListener('change', (e)=>{
+  const end = computeEndDate(e.target.value);
+  document.getElementById('fEnd').value = end ? formatDate(end) : '';
+});
+
+function showError(msg){
+  const box = document.getElementById('errorBox');
+  box.textContent = msg;
+  box.style.display = 'block';
+}
+function hideError(){
+  document.getElementById('errorBox').style.display = 'none';
+}
+
+function buildCard(payload, division){
+  const rulesByDivision = {
+    Hard: [
+      "Follow your diet exactly \u2014 no exceptions, no alcohol",
+      "Two structured workouts today, one outdoors",
+      "Hit your full water goal before the day ends",
+      "Read your pages \u2014 no audiobooks",
+      "Take today's progress photo"
+    ],
+    Soft: [
+      "Eat toward your diet goal \u2014 moderation over perfection",
+      "One structured workout today",
+      "Work steadily toward your water goal",
+      "Read your pages \u2014 any format counts",
+      "Missed something? Note it and keep moving, no restart"
+    ],
+    Custom: [
+      "Follow the diet rules you set for yourself today",
+      "Complete the workout cadence you defined",
+      "Hit your personal water goal",
+      "Read your pages for the day",
+      "Log today, whatever your version of 'done' looks like"
+    ]
+  };
+  return {
+    mantra: payload.why || "One day at a time.",
+    rules_recap: rulesByDivision[division] || rulesByDivision.Custom,
+    diet_plan: payload.diet || "Diet rules not specified.",
+    training_plan: payload.workout || "Workout cadence not specified.",
+    hydration: payload.water || "Set a daily water goal and hit it.",
+    reading_plan: payload.reading || "10 pages a day.",
+    tracking: payload.tracking || "Track it daily however works best for you.",
+    accountability: payload.accountability || "Check in with your crew regularly."
+  };
+}
+
+function generateCard(){
+  hideError();
+  const name = document.getElementById('fName').value.trim();
+  const division = document.querySelector('input[name=division]:checked').value;
+  const startStr = document.getElementById('fStart').value;
+  const diet = document.getElementById('fDiet').value.trim();
+  const workout = document.getElementById('fWorkout').value.trim();
+  const water = document.getElementById('fWater').value.trim();
+  const reading = document.getElementById('fReading').value.trim();
+  const tracking = document.getElementById('fTracking').value.trim();
+  const accountability = document.getElementById('fAccountability').value.trim();
+  const why = document.getElementById('fWhy').value.trim();
+
+  if(!name){ showError('Add your name so it shows up on your card.'); return; }
+  if(!startStr){ showError('Pick a Day 1 date.'); return; }
+  if(!diet || !workout){ showError('Fill in at least your diet rules and workout cadence.'); return; }
+
+  const endDate = computeEndDate(startStr);
+  const payload = { name, division, diet, workout, water, reading, tracking, accountability, why };
+  const card = buildCard(payload, division);
+
+  renderCard({
+    name, division, startStr,
+    endStr: endDate.toISOString().slice(0,10),
+    ...card
+  });
+}
+
+function renderCard(c){
+  const start = new Date(c.startStr + 'T00:00:00');
+  const end = new Date(c.endStr + 'T00:00:00');
+  const pillClass = c.division === 'Hard' ? 'hard' : c.division === 'Soft' ? 'soft' : 'custom';
+
+  document.getElementById('bibCard').innerHTML = `
+    <div class="bib-head">
+      <div>
+        <div class="name">${escapeHtml(c.name)}</div>
+        <div class="bib-dates">DAY 1: ${formatDate(start)} &nbsp;→&nbsp; DAY 75: ${formatDate(end)}</div>
+      </div>
+      <span class="division-pill ${pillClass}">${escapeHtml(c.division)} Division</span>
+    </div>
+    <div class="bib-body">
+      <div class="bib-mantra">"${escapeHtml(c.mantra)}"</div>
+
+      <div class="card-block">
+        <div class="label">Rules</div>
+        <ul>${c.rules_recap.map(r=>`<li>${escapeHtml(r)}</li>`).join('')}</ul>
+      </div>
+      <div class="card-block">
+        <div class="label">Diet</div>
+        <p>${escapeHtml(c.diet_plan)}</p>
+      </div>
+      <div class="card-block">
+        <div class="label">Training</div>
+        <p>${escapeHtml(c.training_plan)}</p>
+      </div>
+      <div class="card-block">
+        <div class="label">Hydration</div>
+        <p>${escapeHtml(c.hydration)}</p>
+      </div>
+      <div class="card-block">
+        <div class="label">Reading</div>
+        <p>${escapeHtml(c.reading_plan)}</p>
+      </div>
+      <div class="card-block">
+        <div class="label">Tracking</div>
+        <p>${escapeHtml(c.tracking)}</p>
+      </div>
+      <div class="card-block">
+        <div class="label">Accountability</div>
+        <p>${escapeHtml(c.accountability)}</p>
+      </div>
+      <div class="bib-actions no-print">
+        <button class="btn-secondary" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+      <p class="save-note no-print">Use your browser's print option and choose "Save as PDF" to keep a copy, or take a screenshot.</p>
+    </div>
+  `;
+  document.getElementById('resultSection').style.display = 'block';
+  document.getElementById('resultSection').scrollIntoView({behavior:'smooth'});
+}
+
+function escapeHtml(str){
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+</script>
+</body>
+</html>
